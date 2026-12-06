@@ -1,0 +1,64 @@
+EXPERIMENT 9 - Dynamic Routing Deployment via RIP (RIPv2, Cisco Packet Tracer)
+==============================================================================
+
+Use the SAME topology and IP addressing as Experiment 8:
+
+   PC1 -- SW1 -- R1 ===== R2 ===== R3 -- SW3 -- PC3
+                          |
+                         SW2 -- PC2
+
+   LAN1 192.168.1.0/24 (R1 g0/0 .1)   LAN2 192.168.2.0/24 (R2 g0/0 .1)
+   LAN3 192.168.3.0/24 (R3 g0/0 .1)
+   R1 g0/1 10.0.0.1/30 - R2 g0/1 10.0.0.2/30
+   R2 g0/2 10.0.0.5/30 - R3 g0/1 10.0.0.6/30
+
+Configure interfaces exactly as in Experiment 8 (ip address + no shutdown),
+then add RIP instead of OSPF:
+
+------------------------- R1 -------------------------
+enable
+configure terminal
+router rip
+ version 2
+ no auto-summary
+ network 192.168.1.0
+ network 10.0.0.0
+ passive-interface g0/0
+end
+write memory
+
+------------------------- R2 -------------------------
+enable
+configure terminal
+router rip
+ version 2
+ no auto-summary
+ network 192.168.2.0
+ network 10.0.0.0
+ passive-interface g0/0
+end
+write memory
+
+------------------------- R3 -------------------------
+enable
+configure terminal
+router rip
+ version 2
+ no auto-summary
+ network 192.168.3.0
+ network 10.0.0.0
+ passive-interface g0/0
+end
+write memory
+
+------------------------- Verification -------------------------
+show ip route rip              (routes marked with R, [120/hop count])
+show ip protocols              (updates every 30 s, invalid 180 s, flush 240 s)
+debug ip rip                   (watch updates; "undebug all" to stop)
+
+PC1 > ping 192.168.3.10
+PC1 > tracert 192.168.3.10
+
+RIP vs OSPF
+  RIP : distance vector, metric = hop count (max 15), AD 120, updates every 30 s
+  OSPF: link state, metric = cost (bandwidth), AD 110, triggered updates, faster convergence

@@ -1,0 +1,92 @@
+EXPERIMENT 8 - Dynamic Routing Deployment via Single-Area OSPFv2 (Cisco Packet Tracer)
+=====================================================================================
+
+Topology (use 3 x 2911 routers, 3 x 2960 switches, 3 PCs, serial or copper cross cables)
+
+   PC1 -- SW1 -- R1 ===== R2 ===== R3 -- SW3 -- PC3
+                          |
+                         SW2
+                          |
+                         PC2
+
+Addressing
+   LAN1  192.168.1.0/24   R1 G0/0 = 192.168.1.1   PC1 = 192.168.1.10  GW 192.168.1.1
+   LAN2  192.168.2.0/24   R2 G0/0 = 192.168.2.1   PC2 = 192.168.2.10  GW 192.168.2.1
+   LAN3  192.168.3.0/24   R3 G0/0 = 192.168.3.1   PC3 = 192.168.3.10  GW 192.168.3.1
+   R1-R2 10.0.0.0/30      R1 G0/1 = 10.0.0.1      R2 G0/1 = 10.0.0.2
+   R2-R3 10.0.0.4/30      R2 G0/2 = 10.0.0.5      R3 G0/1 = 10.0.0.6
+
+(Use Copper Cross-Over cables between routers' GigabitEthernet ports.)
+
+------------------------- R1 -------------------------
+enable
+configure terminal
+hostname R1
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+exit
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ passive-interface g0/0
+end
+write memory
+
+------------------------- R2 -------------------------
+enable
+configure terminal
+hostname R2
+interface g0/0
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+interface g0/2
+ ip address 10.0.0.5 255.255.255.252
+ no shutdown
+exit
+router ospf 1
+ router-id 2.2.2.2
+ network 192.168.2.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+ passive-interface g0/0
+end
+write memory
+
+------------------------- R3 -------------------------
+enable
+configure terminal
+hostname R3
+interface g0/0
+ ip address 192.168.3.1 255.255.255.0
+ no shutdown
+interface g0/1
+ ip address 10.0.0.6 255.255.255.252
+ no shutdown
+exit
+router ospf 1
+ router-id 3.3.3.3
+ network 192.168.3.0 0.0.0.255 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+ passive-interface g0/0
+end
+write memory
+
+------------------------- Verification -------------------------
+show ip ospf neighbor          (neighbours should be in FULL state)
+show ip route ospf             (routes marked with O)
+show ip protocols
+show ip ospf interface brief
+
+PC1 > ping 192.168.3.10
+PC1 > tracert 192.168.3.10
+
+Simulation mode: filter OSPF to see Hello / LSU packets (Hello every 10 s, Dead 40 s).
+Shut g0/1 on R2 to see the route disappear and OSPF reconverge.

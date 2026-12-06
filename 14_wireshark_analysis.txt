@@ -1,0 +1,56 @@
+EXPERIMENT 14 - Analyze packet formats of Ethernet, IP, TCP and UDP using Wireshark
+==================================================================================
+
+Setup (peer to peer)
+1. Two PCs on the same LAN (wired) or same Wi-Fi (wireless). Note their IPs with ipconfig.
+2. Install Wireshark (with Npcap). For same-PC tests choose the
+   "Adapter for loopback traffic capture" interface.
+3. Start capture on Ethernet (wired) or Wi-Fi (wireless) interface.
+4. Generate traffic:
+     TCP : run 10a_server.exe on PC2 and 10a_client.exe on PC1 (enter PC2's IP)
+     UDP : run 13_receiver.exe on PC2 and 13_sender.exe PC2-IP notes.txt on PC1
+     ICMP: ping PC2-IP
+5. Stop capture and apply display filters:
+     tcp.port == 5001          (hello program)
+     udp.port == 5006          (UDP file transfer)
+     ip.addr == 192.168.1.2
+     tcp.flags.syn == 1        (3-way handshake)
+     eth                       (all Ethernet frames)
+6. Click a packet, expand each layer in the middle pane and note the fields below.
+   Right click > Follow > TCP Stream to see the whole conversation.
+
+---------------------------------------------------------------
+1. ETHERNET II frame (14-byte header)
+   Destination MAC   6 bytes
+   Source MAC        6 bytes
+   EtherType         2 bytes   0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6
+   Payload           46-1500 bytes
+   FCS (CRC-32)      4 bytes   (usually removed by the NIC, not shown)
+
+2. IPv4 header (20-60 bytes)
+   Version (4 bits) = 4          Header Length (4 bits) = 5 words = 20 bytes
+   DSCP/ECN (8 bits)             Total Length (16 bits)
+   Identification (16 bits)      Flags (3 bits: DF, MF)   Fragment Offset (13 bits)
+   TTL (8 bits)                  Protocol (8 bits): 1 = ICMP, 6 = TCP, 17 = UDP
+   Header Checksum (16 bits)     Source IP (32 bits)      Destination IP (32 bits)
+
+3. TCP header (20-60 bytes)
+   Source Port (16)  Destination Port (16)
+   Sequence Number (32)  Acknowledgment Number (32)
+   Header Length (4)  Flags: URG ACK PSH RST SYN FIN
+   Window Size (16)  Checksum (16)  Urgent Pointer (16)  Options
+   Observe: SYN -> SYN,ACK -> ACK (handshake), PSH,ACK (data), FIN,ACK (close)
+
+4. UDP header (8 bytes)
+   Source Port (16)  Destination Port (16)  Length (16)  Checksum (16)
+   Observe: no handshake, no sequence numbers, each datagram is independent.
+
+---------------------------------------------------------------
+Wired vs Wireless observations
+   - Wired capture shows Ethernet II frames.
+   - Wireless capture normally also shows Ethernet II (the Wi-Fi driver converts
+     802.11 frames); real 802.11 headers need monitor mode.
+   - Compare the MAC addresses with "getmac" / "ipconfig /all" and the ARP table (arp -a).
+
+Save the capture as File > Save As > "Wireshark/tcpdump - pcap" to analyze it
+with program 17.exe.

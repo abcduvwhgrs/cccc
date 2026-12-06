@@ -1,0 +1,103 @@
+EXPERIMENT 2(a) - Setting up a small wired / wireless network (practical steps)
+==============================================================================
+
+Wired (2-4 PCs with a Switch/Hub)
+1. Install the LAN card (NIC) in each PC; check it in Device Manager > Network adapters.
+2. Make straight-through cables (PC to Switch) with RJ-45 using T568B on both ends:
+   White-Orange, Orange, White-Green, Blue, White-Blue, Green, White-Brown, Brown.
+   (Cross-over cable for PC to PC: T568A on one end, T568B on the other.)
+3. Connect every PC to the switch.
+4. Assign unique static IPs (Control Panel > Network and Sharing Center >
+   Change adapter settings > Ethernet > Properties > IPv4):
+      PC1 192.168.1.1   PC2 192.168.1.2   PC3 192.168.1.3   PC4 192.168.1.4
+      Subnet mask 255.255.255.0
+5. Test: from PC1 run   ping 192.168.1.2
+   (Allow ICMP in Windows Firewall if ping times out.)
+
+Wireless (Access Point)
+1. Connect a laptop to the AP with a cable and open its admin page (e.g. 192.168.0.1).
+2. Set the SSID, security WPA2-PSK and a password; enable DHCP or plan static IPs.
+3. Connect the other laptops to the SSID and run ipconfig to see their IPs.
+4. Ping each other.
+
+Then run 2a.exe for the network commands.
+
+
+EXPERIMENT 2(b) - Switch and Router configuration in Cisco Packet Tracer
+=======================================================================
+
+Topology
+   PC0, PC1 (VLAN 10)  ---\
+                           Switch0 (2960) --- Gig0/1 --- Router0 (2911) Gig0/0
+   PC2, PC3 (VLAN 20)  ---/
+
+Addressing
+   VLAN 10 : 192.168.10.0/24   gateway 192.168.10.1   PC0 .10.2   PC1 .10.3
+   VLAN 20 : 192.168.20.0/24   gateway 192.168.20.1   PC2 .20.2   PC3 .20.3
+   (Set each PC: Desktop > IP Configuration > Static)
+
+--------------- Switch0 (CLI tab) ---------------
+enable
+configure terminal
+hostname Switch0
+
+vlan 10
+ name CSE
+vlan 20
+ name IT
+exit
+
+! Switch port assignment
+interface range fastEthernet 0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+exit
+interface range fastEthernet 0/3 - 4
+ switchport mode access
+ switchport access vlan 20
+exit
+
+! Uplink to router carries both VLANs
+interface gigabitEthernet 0/1
+ switchport mode trunk
+exit
+
+enable secret cisco
+line console 0
+ password cisco
+ login
+exit
+end
+write memory
+
+show vlan brief
+show interfaces trunk
+
+--------------- Router0 (Router on a stick) ---------------
+enable
+configure terminal
+hostname Router0
+
+interface gigabitEthernet 0/0
+ no shutdown
+exit
+
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+end
+write memory
+
+show ip interface brief
+show ip route
+
+--------------- Testing ---------------
+PC0 > Command Prompt:
+   ping 192.168.10.3     (same VLAN)
+   ping 192.168.20.2     (other VLAN, through the router)
