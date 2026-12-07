@@ -1,3 +1,6 @@
+// Experiment 15:
+// Implement Subnetting and Test IP Addressing Schemes using a packet tracer tool.
+//
 // Exp 15: Subnetting (use output in Packet Tracer, see 15_packet_tracer.txt)
 // g++ 15.cpp -o 15.exe
 // Try: 192 168 1 0, prefix 24, subnets 4

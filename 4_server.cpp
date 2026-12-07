@@ -1,3 +1,7 @@
+// Experiment 4:
+// Write a program for error detection and correction using CRC.
+// Demonstrate the packets captured traces using Wireshark Packet Analyzer Tool for peer to peer mode.
+//
 // Exp 4 (socket version, for Wireshark): CRC - SERVER (receiver)
 // Receives "codeword key" and checks the remainder
 // g++ 4_server.cpp -o 4_server.exe -lws2_32

@@ -1,3 +1,8 @@
+// Experiment 13:
+// Write a program using UDP Berkeley Sockets for wired/wireless network to enable file transfer
+// (Script, Text, Audio and Video one file each) between two machines.
+// Demonstrate the packets captured traces using Wireshark/Fiddler for traffic analysis tool in peer to peer mode.
+//
 // Exp 13: UDP file transfer (script, text, audio, video) - SENDER
 // Keep 4 files in the same folder, e.g. script.py notes.txt song.mp3 video.mp4
 // g++ 13_sender.cpp -o 13_sender.exe -lws2_32

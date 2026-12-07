@@ -1,3 +1,9 @@
+// Experiment 10:
+// Write a program using TCP Berkeley socket primitives for wired /wireless network for following.
+// Demonstrate the packets captured traces using Wireshark/Fiddler for traffic analysis tool in peer to peer mode.
+// a. Say Hello to Each other
+// b. File transfer
+//
 // Exp 10b: TCP File transfer - CLIENT (sends send.txt)
 // g++ 10b_client.cpp -o 10b_client.exe -lws2_32
 #include <iostream>

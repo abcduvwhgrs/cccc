@@ -1,3 +1,7 @@
+// Experiment 6:
+// Write a program to simulate Go back N of Sliding Window Protocol in peer to peer mode and
+// demonstrate the packets captured traces using Wireshark Packet Analyzer Tool for peer to peer mode.
+//
 // Exp 6 (socket version, for Wireshark): Go-Back-N - SENDER
 // g++ 6_sender.cpp -o 6_sender.exe -lws2_32
 #include <iostream>

@@ -1,3 +1,8 @@
+// Experiment 13:
+// Write a program using UDP Berkeley Sockets for wired/wireless network to enable file transfer
+// (Script, Text, Audio and Video one file each) between two machines.
+// Demonstrate the packets captured traces using Wireshark/Fiddler for traffic analysis tool in peer to peer mode.
+//
 // Exp 13: UDP file transfer (script, text, audio, video) - RECEIVER
 // For each file: first packet = file name, then data packets, last packet = "END"
 // g++ 13_receiver.cpp -o 13_receiver.exe -lws2_32

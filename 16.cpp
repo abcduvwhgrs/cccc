@@ -1,3 +1,6 @@
+// Experiment 16:
+// Write a program for DNS lookup. Given an IP address as input, it should return URL and vice Versa.
+//
 // Exp 16: DNS lookup (URL -> IP and IP -> URL)
 // g++ 16.cpp -o 16.exe -lws2_32
 // Try: google.com   and   8.8.8.8

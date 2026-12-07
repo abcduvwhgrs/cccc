@@ -1,3 +1,7 @@
+// Experiment 18:
+// Write a program using TCP Berkeley socket primitives for wired /wireless network for Multithreaded chat.
+// Demonstrate the packets captured traces using Wireshark/Fiddler for traffic analysis tool in peer to peer mode.
+//
 // Exp 18: TCP Multithreaded chat - CLIENT
 // One thread receives, main thread sends. Run 2 or more clients.
 // g++ 18_client.cpp -o 18_client.exe -lws2_32

@@ -1,3 +1,9 @@
+// Experiment 12:
+// Write a program using TCP Berkeley socket primitives for wired /wireless network for following.
+// Demonstrate the packets captured traces using Wireshark/Fiddler for traffic analysis tool in peer to peer mode.
+// a. Audio file transfer
+// b. Video file transfer
+//
 // Exp 12: TCP Audio / Video file transfer - SERVER (receives)
 // 12a: client sends song.mp3   12b: client sends video.mp4
 // g++ 12_server.cpp -o 12_server.exe -lws2_32

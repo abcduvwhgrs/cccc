@@ -1,3 +1,7 @@
+// Experiment 17:
+// Write a program to analyze following packet formats captured through Wireshark for wired Network.
+// 1. Ethernet 2. IP 3. TCP 4. UDP
+//
 // Exp 17: Analyze Ethernet, IP, TCP, UDP headers from a Wireshark capture
 // In Wireshark: File > Save As > type "Wireshark/tcpdump - pcap" (not pcapng)
 // Capture on Wi-Fi or Ethernet (not loopback).

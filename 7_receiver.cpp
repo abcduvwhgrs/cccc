@@ -1,3 +1,7 @@
+// Experiment 7:
+// Write a program to simulate Selective Repeat Modes of Sliding Window Protocol in peer to peer mode and
+// demonstrate the packets captured traces using Wireshark Packet Analyzer Tool for peer to peer mode.
+//
 // Exp 7 (socket version, for Wireshark): Selective Repeat - RECEIVER
 // Accepts and buffers every frame except the lost one
 // g++ 7_receiver.cpp -o 7_receiver.exe -lws2_32

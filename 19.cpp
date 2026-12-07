@@ -1,3 +1,7 @@
+// Experiment 19:
+// Write a program using UDP Berkeley socket primitives for wired /wireless network for Multithreaded chat.
+// Demonstrate the packets captured traces using Wireshark/Fiddler for traffic analysis tool in peer to peer mode.
+//
 // Exp 19: UDP Multithreaded chat (peer to peer)
 // Run twice:  window 1 -> my port 6001, peer port 6002
 //             window 2 -> my port 6002, peer port 6001

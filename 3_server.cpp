@@ -1,3 +1,7 @@
+// Experiment 3:
+// Write a program for error detection and correction for 7/8 bits ASCII codes using Hamming Codes or CRC.
+// Demonstrate the packets captured traces using Wireshark Packet Analyzer Tool for peer to peer mode.
+//
 // Exp 3 (socket version, for Wireshark): Hamming - SERVER (receiver)
 // Receives 11-bit Hamming code, finds and corrects error, gets character back
 // g++ 3_server.cpp -o 3_server.exe -lws2_32

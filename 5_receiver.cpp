@@ -1,3 +1,7 @@
+// Experiment 5:
+// Write a program to simulate One Bit ARQ of Sliding Window Protocol in peer to peer mode and
+// demonstrate the packets captured traces using Wireshark Packet Analyzer Tool for peer to peer mode.
+//
 // Exp 5 (socket version, for Wireshark): Stop and Wait - RECEIVER
 // Replies ACK for each frame, or LOST once for the chosen frame
 // g++ 5_receiver.cpp -o 5_receiver.exe -lws2_32
